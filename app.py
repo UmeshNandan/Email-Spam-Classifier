@@ -1,10 +1,14 @@
 import streamlit as st
 import pickle
 import string
-from nltk.corpus import stopwords
 import nltk
+nltk.download('stopwords')
+nltk.download('punkt')
+from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
+import joblib
 
+model = joblib.load("model.pkl")
 ps=PorterStemmer()
 
 def transform_text(text):
